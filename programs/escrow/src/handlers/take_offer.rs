@@ -80,7 +80,7 @@ pub fn take_offer(_context: Context<TakeOffer>) -> Result<()> {
         &_context.accounts.offer.id.to_le_bytes()[..],
         &[_context.accounts.offer.bump],
     ];
-    let signer_seeds = Some(&offer_account_seeds[..]);
+    let signer_seeds: Option<&[&[u8]]> = Some(&offer_account_seeds[..]);
 
     transfer_tokens(
         &_context.accounts.vault,
@@ -100,5 +100,15 @@ pub fn take_offer(_context: Context<TakeOffer>) -> Result<()> {
         &_context.accounts.token_program,
         signer_seeds)
         .map_err(|_| ErrorCode::FailedVaultClosure)?;
+
+    transfer_tokens(
+        &_context.accounts.taker_token_account_b,
+        &_context.accounts.maker_token_account_b,
+        &_context.accounts.offer.token_b_wanted_amount,
+        &_context.accounts.token_mint_b, 
+        &_context.accounts.taker.to_account_info(),
+        &_context.accounts.token_program,
+        None)
+        .map_err(|_| ErrorCode::InsufficientTakerBalance)?;
     Ok(())
 }

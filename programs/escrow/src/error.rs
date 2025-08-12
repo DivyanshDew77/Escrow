@@ -17,6 +17,12 @@ pub enum ErrorCode {
     #[msg("Failed to withdraw tokens from vault")]
     FailedVaultWithdrawal,
 
-    #[msg("Failed to close the vault")]
-    FailedVaultClosure
+    #[msg("Failed to close vault account")]
+    FailedVaultClosure,
+
+    #[msg("Failed to refund tokens from vault")]
+    FailedRefundTransfer,
+
+    #[msg("Failed to close vault during refund")]
+    FailedRefundClosure,
 }
